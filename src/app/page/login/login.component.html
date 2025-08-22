@@ -1,0 +1,38 @@
+<div class="login-container">
+  <mat-card>
+    <h2 class="mat-h2 text-center">Iniciar Sesión</h2>
+
+    <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+
+      <!-- Usuario -->
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Usuario</mat-label>
+        <input matInput placeholder="Ingrese su usuario" formControlName="email">
+        <mat-error *ngIf="loginForm.get('email')?.hasError('required')">
+          El usuario es requerido
+        </mat-error>
+      </mat-form-field>
+
+      <!-- Contraseña -->
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Contraseña</mat-label>
+        <input matInput type="password" placeholder="Ingrese su contraseña" formControlName="password">
+        <mat-error *ngIf="loginForm.get('password')?.hasError('required')">
+          La contraseña es requerida
+        </mat-error>
+      </mat-form-field>
+
+      <!-- Error -->
+      <div *ngIf="errorMessage" class="error-message">
+        {{ errorMessage }}
+      </div>
+
+      <!-- Botón -->
+      <button mat-raised-button color="primary" class="full-width" [disabled]="loading || loginForm.invalid">
+        <mat-spinner *ngIf="loading" diameter="20"></mat-spinner>
+        <span *ngIf="!loading">Entrar</span>
+      </button>
+
+    </form>
+  </mat-card>
+</div>

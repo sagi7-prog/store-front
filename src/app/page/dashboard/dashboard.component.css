@@ -1,0 +1,11 @@
+.dashboard-container {
+  height: 100vh;
+}
+
+mat-toolbar {
+  color: #fff;
+}
+
+.content {
+  padding: 20px;
+}
